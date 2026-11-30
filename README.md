@@ -17,7 +17,7 @@ The schedule:
 
 ### Running the App
 
-#### From the repository root, start a local HTTP server (required so the browser can load ```seed_data.json```):
+From the repository root, start a local HTTP server (required so the browser can load ```seed_data.json```):
 
 ```
 python -m http.server 8000 --bind 127.0.0.1 --directory prototype/dist
