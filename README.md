@@ -8,29 +8,49 @@ The schedule:
 
 
 ## Team Members
- - Eric Orr
- - Eames
- - Joseph Burke
- - Parker
+* Eric Orr
+* Eames
+* Joseph Burke
+* Parker
 
-## Interactive prototype
+## Interactive Prototype — Getting Started
 
-Serve the prototype locally from the repository root and open [127.0.0.1:8000](http://127.0.0.1:8000/) (serving over HTTP is required so the browser can load `prototype/dist/seed_data.json`):
+### Running the App
 
-```powershell
+#### From the repository root, start a local HTTP server (required so the browser can load ```seed_data.json```):
+
+```
 python -m http.server 8000 --bind 127.0.0.1 --directory prototype/dist
 ```
 
-### Demo walkthrough
+#### Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in your browser.
 
-1. Find **Hedge trimmer** in the catalog. Reserve it with Paul’s card `1001`, copy the hold reference, and extend the deadline. You can reopen the hold from **View a hold**.
-2. In **Staff workspace**, start checkout for `1001`, confirm ID and age, and sign the sample waiver. Add barcode `T-104` and confirm checkout. The hold shows as picked up and the catalog updates.
-3. Try returning an unknown barcode, then look up Cathy’s overdue hex-key set, `T-501`. The late charge is capped at its $5 replacement value. Record a damaged return to see the copy move to maintenance and the incident appear on Cathy’s record.
-4. Use the inventory audit queue to review the seeded orbital sander, `T-521`. Save a correction and clear the review flag. You can also add inspected donations and retire worn tools.
-5. Reserve the **Tile saw** with Saul’s card `1002` to see why a top-20 tool cannot receive an extension. Advance the demo clock from the staff workspace to release expired holds and inspect the simulated notifications.
+* *URLs*: Only this single URL is needed; the app uses hash routing (`#catalog`, `#holds`, `#staff`).
 
-### Prototype scope
+* *Passwords* / Admin Access: None required. Click Staff workspace in the top navigation bar at any time to access staff/admin features.
 
-The catalog and staff workspace share browser-local demo records. Use the seeded card numbers and sample signatures. The county card API, staff authentication, cloud waiver storage, and email delivery are simulated or omitted. The browser checks expiry while the prototype is open and again when it resumes. Popularity ranks are seeded for the demo.
+### Navigating the Main Sections
 
-The fee preview models an always-open branch with a 24-hour grace period. It applies the lesser of $20 or replacement value to late fees and uses the same cap when a tool is marked unreturned. Damage is recorded without a separate charge because the charge policy is unspecified.
+Use the top navigation bar on any screen to switch between the three main areas:
+
+* *Catalog* (`#catalog`): Browse the tool collection, filter by category, location, or availability, view tool details, and place holds on available items.
+
+* *View a hold* (`#holds`): Look up an existing reservation using its hold reference code (e.g., `H-EXT001` or a code generated when placing a hold) to check pickup details or extend eligible holds by 24 hours.
+
+* *Staff workspace* (`#staff`):
+
+    * *Checkout*: Verify a patron, complete waiver signing if needed, and check out walk-in copies or ready holds.
+
+    * *Returns*: Look up an active loan by tool barcode to calculate late fees, record condition, or mark items lost.
+
+    * *Inventory*: Search, filter, edit, or add tool copies and review flagged audit items.
+
+    * *Patrons*: Look up patron records to inspect loan/hold history, signed waivers, and borrowing restrictions.
+
+    * *Demo clock* (Dashboard): Advance the simulated clock by 24 hours to test hold expirations, view the expiration outbox, or reset all demo data.
+
+### Sample Test Data
+
+* *Patron Card Numbers*: `1001` (Paul), `1002` (Saul — has active hold `H-TOP020`), `1006` (Cathy — has overdue loans), `1007` (Billy — under 18), `1009` (Greg — needs updated waiver, has active hold `H-EXT001`), `1010` (Brenda — restricted).
+
+* *Tool Barcodes*: `T-104` (Available hedge trimmer), `T-205` (Available tile saw), `T-460` (Checked-out torque wrench).
